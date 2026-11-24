@@ -4307,6 +4307,48 @@ entries:
     - oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube/testkube:2.16.0-rc.0
     version: 2.16.0-rc.0
   - apiVersion: v2
+    appVersion: 2.15.3
+    created: "2026-11-24T15:04:31.993251095Z"
+    dependencies:
+    - name: testkube-operator
+      repository: file://../testkube-operator
+      version: 2.x.x-x
+    - condition: mongodb.enabled
+      name: mongodb
+      repository: oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube
+      version: 9.0.2-0
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube
+      version: 18.6-0
+    - condition: cloudnative-pg.enabled
+      name: cloudnative-pg
+      repository: https://cloudnative-pg.github.io/charts
+      version: 0.29.0
+    - alias: postgresqlOperatorCluster
+      condition: postgresqlOperatorCluster.enabled
+      name: cluster
+      repository: https://cloudnative-pg.github.io/charts
+      version: 0.9.0
+    - condition: testkube-api.nats.enabled
+      name: nats
+      repository: file://./charts/nats
+      version: 1.2.6-5
+    - name: testkube-api
+      repository: file://../testkube-api
+      version: 2.x.x-x
+    - name: global
+      repository: file://../global
+      version: 0.x.x-x
+    description: Testkube is an open-source platform that simplifies the deployment
+      and management of automated testing infrastructure.
+    digest: 0edf6a36b4a7f72bda28bf352974ed031bfdbfd66853bd62a311ab2a7f56e770
+    name: testkube
+    type: application
+    urls:
+    - oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube/testkube:2.15.3
+    version: 2.15.3
+  - apiVersion: v2
     appVersion: 2.15.2
     created: "2026-11-12T10:11:48.299615721Z"
     dependencies:
@@ -70828,6 +70870,23 @@ entries:
     - oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube/testkube-runner:2.16.0-rc.0
     version: 2.16.0-rc.0
   - apiVersion: v2
+    appVersion: 2.15.3
+    created: "2026-11-24T15:04:32.001071289Z"
+    dependencies:
+    - name: global
+      repository: file://../global
+      version: 0.x.x-x
+    - name: testkube-crds
+      repository: file://../testkube-crds
+      version: 0.1.0
+    description: A Helm chart for the Testkube's Runner Agent
+    digest: 9811c98f6e6c1ec72f2b4e7a76d38255a45baa01a374e872bc0d50fe87a233ea
+    name: testkube-runner
+    type: application
+    urls:
+    - oci://us-east1-docker.pkg.dev/testkube-cloud-372110/testkube/testkube-runner:2.15.3
+    version: 2.15.3
+  - apiVersion: v2
     appVersion: 2.15.2
     created: "2026-11-12T10:11:48.306084318Z"
     dependencies:
@@ -75131,4 +75190,4 @@ entries:
     urls:
     - https://github.com/kubeshop/helm-charts/releases/download/tracetest-0.1.0/tracetest-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-24T09:00:53.781170829Z"
+generated: "2026-11-24T15:04:31.965791508Z"
